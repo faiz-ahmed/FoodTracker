@@ -10,9 +10,9 @@ flowchart LR
     end
 
     subgraph Cloud["Vercel Cloud"]
-        Edge["Vercel Edge / HTTPS & Rewrites (vercel.json)"]
-        Auth["Optional Basic Auth Gate (APP_PASSWORD env var)"]
-        App["Python FastAPI Serverless Function (api/index.py)"]
+        Edge["Vercel Edge / HTTPS & Native FastAPI Routing"]
+        Auth["Vercel Auth + Optional Basic Auth Gate"]
+        App["Python 3.12 FastAPI Serverless Function (api/index.py)"]
     end
 
     subgraph Workflow["Source Control & CI/CD"]
@@ -26,7 +26,7 @@ flowchart LR
 
     Laptop -->|HTTPS| Edge
     Phone -->|HTTPS| Edge
-    Edge -->|"/(.*) -> /api/index"| Auth
+    Edge -->|All App Routes| Auth
     Auth -->|Authorized| App
     App -.->|Future Meal Persistence| DB
 
@@ -41,7 +41,7 @@ flowchart LR
    - Uses responsive HTML/CSS (`viewport` meta tag) so pages adapt cleanly to both desktop and mobile screens.
 
 2. **Routing & Serverless Runtime (Vercel)**
-   - `vercel.json` rewrites incoming requests (`/(.*)`) to the Python serverless entrypoint at `api/index.py`.
+   - Vercel natively detects FastAPI at `api/index.py` (pinned to Python 3.12 via `.python-version`) and routes all paths directly without custom `vercel.json` rewrites.
    - `GET /` serves the `"Hello World"` HTML page.
    - `GET /api/health` returns `{"status": "ok"}` for quick status checks.
 

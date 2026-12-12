@@ -6,13 +6,14 @@
 
 ## Tech Stack
 - **Backend / Web Server:** Python 3.11+ with **FastAPI** (`api/index.py`)
-- **Hosting:** **Vercel** (Python Serverless Function routed via `vercel.json`)
+- **Hosting:** **Vercel** (Python 3.12 Serverless Function via native FastAPI support)
+- **Live URL:** `https://foodtracker-rosy.vercel.app` (protected by Vercel Authentication by default; optional `APP_PASSWORD` HTTP Basic Auth also supported)
 - **Version Control:** **Git** + **GitHub**
 
 ## Project Structure
 - `api/index.py` — FastAPI application entrypoint (`GET /` returns mobile-friendly `"Hello World"`, `GET /api/health` returns `{"status": "ok"}`)
 - `requirements.txt` — Pinned Python dependencies (`fastapi`, `uvicorn`)
-- `vercel.json` — Routes all incoming requests (`/(.*)`) to `/api/index`
+- `.python-version` — Pins Python `3.12` for Vercel builds
 - `.env.example` — Optional `APP_USERNAME` / `APP_PASSWORD` template for single-user Basic Auth
 - `ARCHITECTURE.md` — System and deployment architecture diagram
 - `Notes.md` — Living project notes, commands, decisions, and roadmap
