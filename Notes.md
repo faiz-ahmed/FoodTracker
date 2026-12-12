@@ -8,7 +8,7 @@
 - **Backend / Web Server:** Python 3.11+ with **FastAPI** (`api/index.py`)
 - **Hosting:** **Vercel** (Python 3.12 Serverless Function via native FastAPI support)
 - **Live URL:** `https://foodtracker-rosy.vercel.app` (protected by Vercel Authentication by default; optional `APP_PASSWORD` HTTP Basic Auth also supported)
-- **Version Control:** **Git** + **GitHub**
+- **Version Control:** **Git** + **GitHub** (`https://github.com/faiz-ahmed/FoodTracker`)
 
 ## Project Structure
 - `api/index.py` — FastAPI application entrypoint (`GET /` returns mobile-friendly `"Hello World"`, `GET /api/health` returns `{"status": "ok"}`)
