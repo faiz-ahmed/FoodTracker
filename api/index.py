@@ -1,6 +1,5 @@
 import os
 import secrets
-from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.responses import HTMLResponse
@@ -11,7 +10,7 @@ security = HTTPBasic(auto_error=False)
 
 
 def require_auth(
-    credentials: Optional[HTTPBasicCredentials] = Depends(security),
+    credentials: HTTPBasicCredentials | None = Depends(security),
 ) -> None:
     """Enforce HTTP Basic Auth when APP_PASSWORD is configured."""
     expected_password = os.getenv("APP_PASSWORD")
